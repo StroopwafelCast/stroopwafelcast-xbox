@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Identity's Version follows Directory.Build.props: CI writes it before building (.github/workflows/xbox.yml). The
-     Publisher is the test certificate's subject until the app is tied to its Store listing in Partner Center. -->
+<!-- Identity's Name and Publisher and the PublisherDisplayName are the Store listing's (Partner Center → Product
+     Identity). Its Version follows Directory.Build.props: CI writes it before building (.github/workflows/xbox.yml). -->
 <Package
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
@@ -9,8 +9,8 @@
   IgnorableNamespaces="mp uap rescap">
 
   <Identity
-    Name="StroopwafelCast"
-    Publisher="CN=StroopwafelCast"
+    Name="LJFloor.StroopwafelCast"
+    Publisher="CN=6F65AB92-2747-4DCD-B8A8-A7E0EDDF263F"
     Version="0.9.2.0" />
 
   <!-- Required by Visual Studio's packaging (APPX1673), though no phone runs it. -->
@@ -18,7 +18,7 @@
 
   <Properties>
     <DisplayName>StroopwafelCast</DisplayName>
-    <PublisherDisplayName>StroopwafelCast</PublisherDisplayName>
+    <PublisherDisplayName>LJFloor</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
