@@ -2,8 +2,10 @@ using System;
 using Microsoft.Web.WebView2.Core;
 using Windows.ApplicationModel;
 using Windows.System;
+using Windows.UI.Core;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Input;
 using Windows.UI.Xaml.Navigation;
 using WebView2 = Microsoft.UI.Xaml.Controls.WebView2;
 
@@ -21,7 +23,12 @@ public sealed partial class MainPage : Page
 
     public MainPage() => InitializeComponent();
 
-    protected override void OnNavigatedTo(NavigationEventArgs e) => server = e.Parameter as Uri;
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        server = e.Parameter as Uri;
+        Window.Current.Activated += OnWindowActivated;
+        Window.Current.CoreWindow.KeyDown += OnCoreKeyDown;
+    }
 
     async void OnLoaded(object sender, RoutedEventArgs e)
     {
@@ -59,12 +66,34 @@ public sealed partial class MainPage : Page
         settings.UserAgent += $" Xbox StroopwafelCastXbox/{version.Major}.{version.Minor}.{version.Build}";
         core.NewWindowRequested += OnNewWindowRequested;
         view.Source = server;
+        FocusWeb();
+    }
+
+    /// <summary>
+    /// The controller only reaches the page while the WebView2 has the focus. A start straight onto this page could
+    /// leave it without (the user's Xbox, 2026-11-30: after a restart the controller did nothing; the first start, from
+    /// the address page, was fine), so it's focused again once the page loads, when the window becomes active (after
+    /// the guide), and when a key reaches the app instead of the page (that press is spent waking it).
+    /// </summary>
+    void FocusWeb()
+    {
+        var view = web;
+        if (view?.CoreWebView2 == null || FocusManager.GetFocusedElement() == view) return;
         view.Focus(FocusState.Programmatic);
     }
+
+    void OnWindowActivated(object sender, WindowActivatedEventArgs e)
+    {
+        if (e.WindowActivationState != CoreWindowActivationState.Deactivated) FocusWeb();
+    }
+
+    void OnCoreKeyDown(CoreWindow sender, KeyEventArgs args) => FocusWeb();
 
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
         // The browser engine's processes go with the page: the Xbox gives an app 1 GB.
+        Window.Current.Activated -= OnWindowActivated;
+        Window.Current.CoreWindow.KeyDown -= OnCoreKeyDown;
         var view = web;
         web = null;
         if (view == null) return;
@@ -77,7 +106,12 @@ public sealed partial class MainPage : Page
 
     void OnNavigationCompleted(WebView2 sender, CoreWebView2NavigationCompletedEventArgs args)
     {
-        if (args.IsSuccess) return;
+        if (args.IsSuccess)
+        {
+            FocusWeb();
+            return;
+        }
+
         switch (args.WebErrorStatus)
         {
             case CoreWebView2WebErrorStatus.CertificateCommonNameIsIncorrect:
