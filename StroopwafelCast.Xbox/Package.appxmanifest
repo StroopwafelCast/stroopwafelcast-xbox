@@ -3,14 +3,18 @@
      Publisher is the test certificate's subject until the app is tied to its Store listing in Partner Center. -->
 <Package
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  IgnorableNamespaces="uap rescap">
+  IgnorableNamespaces="mp uap rescap">
 
   <Identity
     Name="StroopwafelCast"
     Publisher="CN=StroopwafelCast"
     Version="0.9.2.0" />
+
+  <!-- Required by Visual Studio's packaging (APPX1673), though no phone runs it. -->
+  <mp:PhoneIdentity PhoneProductId="a42e673d-1c0f-45e2-a8bb-f05f907f62a3" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
     <DisplayName>StroopwafelCast</DisplayName>

@@ -51,7 +51,8 @@ static class Server
 
         var root = new Uri(uri.GetLeftPart(UriPartial.Authority) + "/");
         if (HasPort.IsMatch(text) || uri.Scheme == "https") return new[] { root };
-        return new[] { new UriBuilder(root) { Port = ImagePort }.Uri, root };
+        // Not UriBuilder: .NET Native on UWP doesn't have its Uri constructor. Host keeps an IPv6 address's brackets.
+        return new[] { new Uri($"{uri.Scheme}://{uri.Host}:{ImagePort}/"), root };
     }
 
     /// <summary>The first of the typed address's candidates where a StroopwafelCast answers, else null.</summary>
