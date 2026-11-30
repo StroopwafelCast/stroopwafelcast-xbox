@@ -16,7 +16,7 @@
             IsTextPredictionEnabled="False"
             KeyDown="OnAddressKeyDown" />
         <StackPanel Orientation="Horizontal" Spacing="24">
-            <Button x:Name="Connect" Content="Connect" FontSize="28" Padding="40,12" Click="OnConnect" />
+            <Button x:Name="ConnectButton" Content="Connect" FontSize="28" Padding="40,12" Click="OnConnect" />
             <ProgressRing x:Name="Checking" Width="40" Height="40" />
         </StackPanel>
         <TextBlock

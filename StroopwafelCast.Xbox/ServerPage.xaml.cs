@@ -24,7 +24,7 @@ public sealed partial class ServerPage : Page
     void OnLoaded(object sender, RoutedEventArgs e)
     {
         if (Address.Text.Length == 0) Address.Focus(FocusState.Keyboard);
-        else Connect.Focus(FocusState.Keyboard);
+        else ConnectButton.Focus(FocusState.Keyboard);
     }
 
     void OnConnect(object sender, RoutedEventArgs e) => Submit();
@@ -38,7 +38,7 @@ public sealed partial class ServerPage : Page
 
     async void Submit()
     {
-        if (!Connect.IsEnabled) return;
+        if (!ConnectButton.IsEnabled) return;
         var typed = Address.Text.Trim();
         if (Server.Candidates(typed).Count == 0)
         {
@@ -48,16 +48,16 @@ public sealed partial class ServerPage : Page
         }
 
         ShowError(null);
-        Connect.IsEnabled = false;
+        ConnectButton.IsEnabled = false;
         Checking.IsActive = true;
         // Up to two tries of 5 s each (port 8097, then the address as it is): Server.FindAsync.
         var found = await Server.FindAsync(typed, CancellationToken.None);
         Checking.IsActive = false;
-        Connect.IsEnabled = true;
+        ConnectButton.IsEnabled = true;
         if (found == null)
         {
             ShowError($"No StroopwafelCast answered at {typed}.");
-            Connect.Focus(FocusState.Keyboard);
+            ConnectButton.Focus(FocusState.Keyboard);
             return;
         }
 
