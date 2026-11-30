@@ -89,7 +89,9 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform" Version="6.2.15" />
+    <!-- Not 6.2.15: its .NET Native compiler declares Microsoft.NET.Native.Runtime.2.3 as 2.3.60521.0 but ships
+         2.3.60518.0, so the app asks for frameworks nobody has and the Xbox refuses to install it (2026-11-30). -->
+    <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform" Version="6.2.14" />
     <PackageReference Include="Microsoft.UI.Xaml" Version="2.8.7" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
   </ItemGroup>
