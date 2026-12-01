@@ -9,15 +9,51 @@ using Windows.Storage;
 
 namespace StroopwafelCast.Xbox;
 
-/// <summary>The server: found from the address as typed, checked to be a StroopwafelCast, remembered on the console.</summary>
+/// <summary>What a server's health check said: its version, and its id (servers before 0.9.3 have none).</summary>
+sealed class ServerHealth
+{
+    public ServerHealth(string version, string? id)
+    {
+        Version = version;
+        Id = id;
+    }
+
+    public string Version { get; }
+
+    public string? Id { get; }
+}
+
+/// <summary>A server where a StroopwafelCast answered.</summary>
+sealed class FoundServer
+{
+    public FoundServer(Uri address, ServerHealth health)
+    {
+        Address = address;
+        Health = health;
+    }
+
+    public Uri Address { get; }
+
+    public ServerHealth Health { get; }
+
+    /// <summary>One server found two ways (a broadcast's answer, the scan) is listed once.</summary>
+    public string Key => Health.Id ?? Address.Authority;
+}
+
+/// <summary>
+/// The server: found from the address as typed (or on the network, <see cref="Discovery"/>), checked to be a
+/// StroopwafelCast, remembered on the console with its id, so it's known again at another address.
+/// </summary>
 static class Server
 {
     const string Key = "server";
+    const string IdKey = "serverId";
 
-    /// <summary>The Docker image's port, tried first when an http address has none.</summary>
-    const int ImagePort = 8097;
+    /// <summary>The Docker image's port: tried first when an http address has none, and what the scan looks for.</summary>
+    public const int ImagePort = 8097;
 
-    static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
+    // Timeouts per call (CheckAsync): the scan waits much less than someone's typed address.
+    static readonly HttpClient Http = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
 
     static readonly Regex HasPort = new Regex(@"^[a-z][a-z0-9+.-]*://(\[[^\]]*\]|[^/:?#]*):\d+", RegexOptions.IgnoreCase);
 
@@ -32,6 +68,17 @@ static class Server
         {
             if (value == null) ApplicationData.Current.LocalSettings.Values.Remove(Key);
             else ApplicationData.Current.LocalSettings.Values[Key] = value.ToString();
+        }
+    }
+
+    /// <summary>The saved server's id, when it has one: the address page marks it, wherever it's found.</summary>
+    public static string? SavedId
+    {
+        get => ApplicationData.Current.LocalSettings.Values.TryGetValue(IdKey, out var value) && value is string id ? id : null;
+        set
+        {
+            if (value == null) ApplicationData.Current.LocalSettings.Values.Remove(IdKey);
+            else ApplicationData.Current.LocalSettings.Values[IdKey] = value;
         }
     }
 
@@ -56,27 +103,39 @@ static class Server
     }
 
     /// <summary>The first of the typed address's candidates where a StroopwafelCast answers, else null.</summary>
-    public static async Task<Uri?> FindAsync(string typed, CancellationToken token)
+    public static async Task<FoundServer?> FindAsync(string typed, CancellationToken token)
     {
         foreach (var candidate in Candidates(typed))
-            if (await AnswersAsync(candidate, token)) return candidate;
+            if (await CheckAsync(candidate, TimeSpan.FromSeconds(5), token) is { } health)
+                return new FoundServer(candidate, health);
         return null;
     }
 
-    /// <summary>Whether a StroopwafelCast answers there: its health check (anonymous) names a version.</summary>
-    static async Task<bool> AnswersAsync(Uri server, CancellationToken token)
+    /// <summary>
+    /// What a StroopwafelCast there says in its health check (anonymous): a version, and an id; null when nothing
+    /// answers in <paramref name="timeout"/> or it isn't one. Only <paramref name="token"/> cancels with an exception.
+    /// </summary>
+    public static async Task<ServerHealth?> CheckAsync(Uri server, TimeSpan timeout, CancellationToken token)
     {
+        using var call = CancellationTokenSource.CreateLinkedTokenSource(token);
+        call.CancelAfter(timeout);
         try
         {
-            using var response = await Http.GetAsync(new Uri(server, "api/health"), token);
-            if (!response.IsSuccessStatusCode) return false;
+            using var response = await Http.GetAsync(new Uri(server, "api/health"), call.Token);
+            if (!response.IsSuccessStatusCode) return null;
             var body = await response.Content.ReadAsStringAsync();
-            return JsonObject.TryParse(body, out var json) && json.ContainsKey("version");
+            if (!JsonObject.TryParse(body, out var json)) return null;
+            var version = Text(json, "version");
+            return version == null ? null : new ServerHealth(version, Text(json, "id"));
         }
         catch (Exception) when (!token.IsCancellationRequested)
         {
             // No answer in time, refused, not HTTP, a certificate the console doesn't trust.
-            return false;
+            return null;
         }
     }
+
+    /// <summary>A string member of a JSON object, else null.</summary>
+    public static string? Text(JsonObject json, string name) =>
+        json.TryGetValue(name, out var value) && value.ValueType == JsonValueType.String ? value.GetString() : null;
 }

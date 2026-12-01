@@ -20,6 +20,7 @@ public sealed partial class MainPage : Page
 {
     Uri? server;
     WebView2? web;
+    ViewHold? viewHold;
 
     public MainPage() => InitializeComponent();
 
@@ -27,6 +28,8 @@ public sealed partial class MainPage : Page
     {
         server = e.Parameter as Uri;
         Window.Current.CoreWindow.KeyDown += OnCoreKeyDown;
+        // View held 2 s: the address page, whatever the server's web app offers.
+        viewHold = new ViewHold(Dispatcher, () => Leave(null));
     }
 
     async void OnLoaded(object sender, RoutedEventArgs e)
@@ -93,6 +96,8 @@ public sealed partial class MainPage : Page
     {
         // The browser engine's processes go with the page: the Xbox gives an app 1 GB.
         Window.Current.CoreWindow.KeyDown -= OnCoreKeyDown;
+        viewHold?.Dispose();
+        viewHold = null;
         var view = web;
         web = null;
         if (view == null) return;

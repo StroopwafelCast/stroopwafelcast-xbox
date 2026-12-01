@@ -3,10 +3,19 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Background="{StaticResource PageBrush}"
-    Loaded="OnLoaded">
+    Loaded="OnLoaded"
+    GettingFocus="OnGettingFocus">
     <!-- 1920 × 1080 effective pixels (layout scaling is off): sizes for reading from the sofa. -->
     <StackPanel Width="720" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="40">
         <Image Source="ms-appx:///Assets/Lockup.png" Height="96" HorizontalAlignment="Center" />
+        <!-- Servers found on the network (Discovery), buttons added by code: A connects. -->
+        <StackPanel x:Name="FoundSection" Spacing="16">
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <TextBlock Text="On this network" FontSize="24" VerticalAlignment="Center" />
+                <ProgressRing x:Name="Looking" Width="28" Height="28" />
+            </StackPanel>
+            <StackPanel x:Name="FoundList" Spacing="12" />
+        </StackPanel>
         <TextBox
             x:Name="Address"
             Header="Server address"

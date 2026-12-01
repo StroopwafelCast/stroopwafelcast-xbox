@@ -61,7 +61,9 @@
     <Compile Include="ServerPage.xaml.cs">
       <DependentUpon>ServerPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Discovery.cs" />
     <Compile Include="Server.cs" />
+    <Compile Include="ViewHold.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
