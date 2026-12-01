@@ -1,0 +1,113 @@
+# The Xbox app (README.md): a UWP shell around the web app, which only builds on Windows. Each run makes
+# a package for an Xbox in Dev Mode, signed with a throwaway certificate (Dev Mode doesn't check whose), and keeps it as
+# the artifact stroopwafelcast-xbox-<version>: the .msix and Dependencies\x64, installed through the Device Portal.
+# Runs on every push to main and every PR, and by hand (Actions → Xbox app → Run workflow).
+name: Xbox app
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: xbox-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Package
+    # Visual Studio with the Universal Windows Platform workload and the 10.0.26100 SDK (setup-msbuild found VS 2026
+    # there on 2026-11-30).
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: NuGet packages (cached)
+        uses: actions/cache@v4
+        with:
+          path: ~\.nuget\packages
+          key: xbox-nuget-${{ hashFiles('**/*.csproj') }}
+
+      # The app's version (Directory.Build.props) with this run's number as the fourth part, so each build installs
+      # over the last. A Store build will need 0 there.
+      - name: Version
+        id: version
+        run: |
+          $version = (Select-Xml -Path Directory.Build.props -XPath '//AppVersion').Node.InnerText
+          $package = "$version.$([int]$env:GITHUB_RUN_NUMBER % 65535)"
+          $manifest = (Resolve-Path StroopwafelCast.Xbox\Package.appxmanifest).Path
+          [xml]$xml = Get-Content $manifest
+          $xml.Package.Identity.Version = $package
+          $xml.Save($manifest)
+          "version=$package" >> $env:GITHUB_OUTPUT
+          "Package version $package"
+
+      # Its subject must be the manifest's Publisher (the Store listing's).
+      - name: Signing certificate
+        id: cert
+        run: |
+          [xml]$manifest = Get-Content StroopwafelCast.Xbox\Package.appxmanifest
+          $publisher = $manifest.Package.Identity.Publisher
+          $cert = New-SelfSignedCertificate -Type Custom -Subject $publisher -KeyUsage DigitalSignature `
+            -FriendlyName 'StroopwafelCast Xbox (CI)' -CertStoreLocation 'Cert:\CurrentUser\My' `
+            -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
+          "thumbprint=$($cert.Thumbprint)" >> $env:GITHUB_OUTPUT
+
+      - name: Build and package
+        run: >
+          msbuild StroopwafelCast.Xbox.sln -restore -m -nologo -verbosity:minimal
+          -p:Configuration=Release -p:Platform=x64
+          -p:GenerateAppxPackageOnBuild=true -p:AppxBundle=Never -p:UapAppxPackageBuildMode=SideloadOnly
+          -p:AppxPackageDir=$env:RUNNER_TEMP\xbox\
+          -p:AppxPackageSigningEnabled=true -p:PackageCertificateThumbprint=${{ steps.cert.outputs.thumbprint }}
+
+      # Every framework the app asks for must be in Dependencies\x64, at that version or newer, or the Xbox refuses the
+      # install (UWP 6.2.15's compiler asked for a newer .NET Native runtime than it ships, 2026-11-30).
+      - name: Check the dependencies
+        run: |
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          function Read-Manifest([string]$path) {
+            $zip = [IO.Compression.ZipFile]::OpenRead($path)
+            try {
+              $reader = [IO.StreamReader]::new($zip.GetEntry('AppxManifest.xml').Open())
+              [xml]$reader.ReadToEnd()
+            } finally {
+              $zip.Dispose()
+            }
+          }
+          $dir = (Get-ChildItem "$env:RUNNER_TEMP\xbox" -Directory -Filter '*_Test' | Select-Object -First 1).FullName
+          $app = Read-Manifest (Get-ChildItem $dir -Filter '*.msix' | Select-Object -First 1).FullName
+          $have = @{}
+          foreach ($file in Get-ChildItem "$dir\Dependencies\x64" -Filter '*.appx') {
+            $identity = (Read-Manifest $file.FullName).Package.Identity
+            $have[$identity.Name] = [version]$identity.Version
+          }
+          $missing = 0
+          foreach ($dependency in $app.Package.Dependencies.PackageDependency) {
+            $found = $have[$dependency.Name]
+            if ($null -eq $found -or $found -lt [version]$dependency.MinVersion) {
+              "::error::$($dependency.Name) $($dependency.MinVersion) is needed, Dependencies\x64 has $($found ?? 'none')"
+              $missing++
+            } else {
+              "$($dependency.Name): needs $($dependency.MinVersion), has $found"
+            }
+          }
+          if ($missing) { exit 1 }
+
+      - name: Keep the package
+        uses: actions/upload-artifact@v4
+        with:
+          name: stroopwafelcast-xbox-${{ steps.version.outputs.version }}
+          path: ${{ runner.temp }}/xbox/*_Test/
+          retention-days: 30
+          if-no-files-found: error

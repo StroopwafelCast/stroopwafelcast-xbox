@@ -1,0 +1,10 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+
+# Packages and test certificates
+AppPackages/
+BundleArtifacts/
+*_TemporaryKey.pfx
