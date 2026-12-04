@@ -1,13 +1,13 @@
 # The Xbox app (README.md): a UWP shell around the web app, which only builds on Windows. Each run makes
 # a package for an Xbox in Dev Mode, signed with a throwaway certificate (Dev Mode doesn't check whose), and keeps it as
 # the artifact stroopwafelcast-xbox-<version>: the .msix and Dependencies\x64, installed through the Device Portal.
-# Runs on every push to main and every PR, and by hand (Actions → Xbox app → Run workflow); by hand with Store ticked
+# Runs on every push to main and dev and every PR, and by hand (Actions → Xbox app → Run workflow); by hand with Store ticked
 # it builds for Partner Center: the version's fourth part 0 and the .msixupload, in stroopwafelcast-xbox-<version>-store.
 name: Xbox app
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
   workflow_dispatch:
     inputs:

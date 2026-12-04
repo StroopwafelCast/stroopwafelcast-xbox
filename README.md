@@ -8,6 +8,7 @@ server's side of it (what the web app does inside this app, finding servers, sig
 
 - **What** (the user's choice, 2026-11-30): later it goes to the Store with a private audience; for now it's a package for the user's Xbox in Dev Mode. On the Xbox, WebView2 is only for UWP apps (since November 2023), not the GDK, WinUI 3 or MAUI. Jellyfin's Xbox app (`jellyfin/jellyfin-xbox`) is built the same way. It's GPL-2.0: read it for facts, copy nothing.
 - **Where:** its own repo since 2026-12-01 (before, `xbox/` in the server's repo). For working on it next to the server, clone it into the server's `xbox/` folder, which the server's repo ignores: `scripts/render-logo.mjs` there writes this app's pictures when it finds it.
+- **Branches** (the user's call, 2026-12-05, as in the server's repo): `dev` is the default branch. Each change gets a branch off `dev` and a pull request into it. A release is a branch off `dev` that raises `AppVersion`, a pull request into `main`, and the Store build from `main`; then a pull request from `main` back into `dev`. A ruleset keeps both branches to pull requests (no direct or force pushes, no deletion), with the Package build green, merged as merge commits only.
 - **The project** (`StroopwafelCast.Xbox`): C#, a classic UWP project (.NET Native in Release), WinUI 2.8 for WebView2, x64 only. It builds on Windows only. Visual Studio opens `StroopwafelCast.Xbox.sln`; it needs the Universal Windows Platform workload. `Directory.Build.props` holds the app's version and stops MSBuild there, so the server's props (net10.0, implicit usings) stay away when this repo sits in the server's `xbox/`.
   - **`App`:**
     - Mouse mode is off (`RequiresPointerMode = WhenRequested`), so the controller reaches the page as `Gamepad*` keys (Input in [TV layout][docs]).
@@ -42,7 +43,7 @@ server's side of it (what the web app does inside this app, finding servers, sig
   - Titles stay in the top two-thirds: the Store lays text over the bottom third, and certification checks that.
 - **The listing's text** (`Store/listing.md`): the description, features, search terms and other fields, and the notes for certification (the demo server, how to sign in, what to try; the reviewer's password only in Partner Center).
 - **Building** (`.github/workflows/xbox.yml`, on `windows-2025`: Visual Studio 2026 with the UWP workload and SDK 10.0.26100):
-  - It runs on every push to main and every PR, and by hand (Actions → Xbox app → Run workflow).
+  - It runs on every push to `main` and `dev` and every PR, and by hand (Actions → Xbox app → Run workflow). A Store build is run by hand on `main`.
   - The package version is `Directory.Build.props`'s `AppVersion` with the run number as its fourth part, so each build installs over the last.
   - **A Store build:** Actions → Xbox app → Run workflow with **Store** ticked. The version's fourth part is 0, as the Store wants, and the build also makes the `.msixupload` for Partner Center (the package with its symbols), in the artifact `stroopwafelcast-xbox-<version>-store` next to the `_Test` folder (the same build for Dev Mode, to try what's submitted). Raise `AppVersion` for each submission: the Store refuses a version it has had.
   - Signing uses a self-signed certificate made in the run; Dev Mode doesn't check whose it is.
