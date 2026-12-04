@@ -49,10 +49,10 @@ server's side of it (what the web app does inside this app, finding servers, sig
   - Retail games don't run in Dev Mode, so this is for testing.
   - Memory limits don't apply under a debugger: try it without one too.
 - **Seen on the user's Xbox** (2026-11-30, 0.9.2.7 in Dev Mode): the address page, signing in, the controller with no cursor and no game-controls hint, B going back once, the TV layout at the same size as in Edge, and the controller working straight after a cold start.
+  - 2026-12-04, against the demo server: the screen didn't dim through an hour of a series played as it is (Pioneer One, H.264). The Device Portal put the app at about 520 MB while it played; its "Running app" CPU stayed at zero, since it doesn't count the WebView2's own processes (those are on its Processes page).
 - **To check on the Xbox** (not seen yet; the server's `/tv-test` logs the input, with the server on `npm run dev:lan`):
-  - The screen doesn't dim during a film.
   - **HEVC: the WebView2 claims it but doesn't decode it** (the server's dev-only media report, `web/src/lib/dev-media-report.ts`, through `npm run dev:lan`, 2026-11-30). `canPlayType` "probably", `MediaSource.isTypeSupported` true and `mediaCapabilities` "supported, smooth, powerEfficient" for HEVC Main and Main10 (and AV1, VP9); the player planned Ant-Man's `hvc1.2.4.L120.B0` as "audio" (the video as it is), and the decoder refused it at once: `video decoder initialization failed with DecoderStatus::Codes::kUnsupportedConfig`, so it fell back to a transcode. 8-bit HEVC (Smokey and the Bandit) not tried yet. The user's TV is SDR, so HDR films are tone-mapped to SDR by the server anyway, as on any SDR screen (Spider-Noir S01E01, HDR10). HDR in the app can't be tried here.
-  - Memory holds up over a long evening.
+  - Memory holds up over a long evening (a converted film too, and much browsing).
 - **Later:**
   - The Store with a private audience, chosen on the first submission (it can't be private again after being public): a privacy policy URL, the age rating, a demo server with legal content for certification, the reason for `hevcPlayback`, Xbox Store art.
   - Switching the TV's HDR mode and frame rate through a bridge (`HdmiDisplayInformation`), for HDR TVs (not the user's; someone with one has to try it).
