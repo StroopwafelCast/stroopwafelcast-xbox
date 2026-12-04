@@ -35,6 +35,12 @@ server's side of it (what the web app does inside this app, finding servers, sig
     - Capabilities: `internetClient`; `privateNetworkClientServer` (the home network). No restricted ones: `hevcPlayback` (HEVC in WebView2) was dropped for the first Store submission (2026-12-04). The Store asks why for a restricted capability, and with it the WebView2 on the Xbox didn't decode HEVC anyway (below), so the server converts HEVC for the app.
     - Identity and publisher are the Store listing's (Partner Center → Product Identity; the name was reserved 2026-11-30): `LJFloor.StroopwafelCast`, `CN=6F65AB92-…`, shown as LJFloor. CI's throwaway certificate takes the manifest's Publisher as its subject, so Dev Mode builds have the Store's identity.
     - The tiles, the splash and the address page's logo come from the server repo's `scripts/render-logo.mjs`: change the script, not the PNGs.
+- **The Store listing's art** (`Store/`, uploaded by hand in Partner Center; not in the package), drawn by the same script, at the sizes Partner Center asks of an app on Xbox (2026-12-05):
+  - Store logos: `PosterArt-1440x2160` (2:3) and `BoxArt-2160x2160` (1:1), both required on Xbox and with the title; `AppTile-300x300`, which the Store otherwise takes from the package.
+  - `SuperHeroArt-3840x2160` (16:9, shown at the top of the listing): no text or app UI, as asked.
+  - Xbox images: `TitledHeroArt-1920x1080` and `BrandedKeyArt-584x800` with the title, `PromotionalSquareArt-1080x1080` without. Microsoft's games guide has dropped branded key art, while the app guide still lists it, along with a "branding bar" it never describes. So its bottom third is left empty.
+  - Titles stay in the top two-thirds: the Store lays text over the bottom third, and certification checks that.
+- **The listing's text** (`Store/listing.md`): the description, features, search terms and other fields, and the notes for certification (the demo server, how to sign in, what to try; the reviewer's password only in Partner Center).
 - **Building** (`.github/workflows/xbox.yml`, on `windows-2025`: Visual Studio 2026 with the UWP workload and SDK 10.0.26100):
   - It runs on every push to main and every PR, and by hand (Actions → Xbox app → Run workflow).
   - The package version is `Directory.Build.props`'s `AppVersion` with the run number as its fourth part, so each build installs over the last.
@@ -55,7 +61,7 @@ server's side of it (what the web app does inside this app, finding servers, sig
   - **HEVC: the WebView2 claims it but doesn't decode it** (the server's dev-only media report, `web/src/lib/dev-media-report.ts`, through `npm run dev:lan`, 2026-11-30). `canPlayType` "probably", `MediaSource.isTypeSupported` true and `mediaCapabilities` "supported, smooth, powerEfficient" for HEVC Main and Main10 (and AV1, VP9); the player planned a 10-bit HEVC film (`hvc1.2.4.L120.B0`) as "audio" (the video as it is), and the decoder refused it at once: `video decoder initialization failed with DecoderStatus::Codes::kUnsupportedConfig`, so it fell back to a transcode. 8-bit HEVC not tried yet; since `hevcPlayback` was dropped (2026-12-04), trying it means putting the capability back, with its reason for the Store. The user's TV is SDR, so HDR films are tone-mapped to SDR by the server anyway, as on any SDR screen (an HDR10 series, seen). HDR in the app can't be tried here.
   - Memory holds up over a long evening (a converted film too, and much browsing).
 - **Later:**
-  - The Store with a private audience, chosen on the first submission (it can't be private again after being public): a privacy policy URL, the age rating, a demo server with legal content for certification, Xbox Store art.
+  - The Store with a private audience, chosen on the first submission (it can't be private again after being public). Still to do: the age rating, screenshots (1920×1080 or 3840×2160, up to 8; taken on the Xbox against the demo server), entering the listing's text and the notes for certification (`Store/listing.md`). Done: the privacy policy (https://stroopwafelcast.org/privacy/), the demo server with legal content, the art (above), the Store build (above).
   - Switching the TV's HDR mode and frame rate through a bridge (`HdmiDisplayInformation`), for HDR TVs (not the user's; someone with one has to try it).
 
 ## License
