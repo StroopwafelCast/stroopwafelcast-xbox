@@ -41,6 +41,7 @@ server's side of it (what the web app does inside this app, finding servers, sig
   - `SuperHeroArt-3840x2160` (16:9, shown at the top of the listing): no text or app UI, as asked.
   - Xbox images: `TitledHeroArt-1920x1080` and `BrandedKeyArt-584x800` with the title, `PromotionalSquareArt-1080x1080` without. Microsoft's games guide has dropped branded key art, while the app guide still lists it, along with a "branding bar" it never describes. So its bottom third is left empty.
   - Titles stay in the top two-thirds: the Store lays text over the bottom third, and certification checks that.
+- **Submitting** (`Store/submitting.md`): Partner Center step by step, from the private audience to the notes for certification, updates and going public.
 - **The listing's text** (`Store/listing.md`): the description, features, search terms and other fields, and the notes for certification (the demo server, how to sign in, what to try; the reviewer's password only in Partner Center).
 - **Building** (`.github/workflows/xbox.yml`, on `windows-2025`: Visual Studio 2026 with the UWP workload and SDK 10.0.26100):
   - It runs on every push to `main` and `dev` and every PR, and by hand (Actions → Xbox app → Run workflow). A Store build is run by hand on `main`.

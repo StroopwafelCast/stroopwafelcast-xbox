@@ -1,0 +1,140 @@
+# Submitting to the Store
+
+How a submission goes in Partner Center, step by step: the first one to a private audience, and the later ones. The
+text to paste is in [listing.md](listing.md), the images are in this folder. Written 2026-12-05 from Microsoft's
+documentation for MSIX apps; where a form differs, the form wins.
+
+## Before you start
+
+- **The package:** Actions → Xbox app → Run workflow, on `main`, with **Store** ticked. The artifact
+  `stroopwafelcast-xbox-<version>-store` holds `StroopwafelCast.Xbox_<version>_x64.msixupload`. For 0.9.3.0 that's run
+  [47445340226](https://github.com/StroopwafelCast/stroopwafelcast-xbox/actions/runs/47445340226). Its `_Test` folder
+  is the same build for Dev Mode, to try what you submit.
+- **Screenshots:** PNG, 1920×1080 or 3840×2160, at least one and at most eight for Xbox.
+- **The reviewer's password** for `xbox` on the demo server.
+- **The testers' email addresses:** personal Microsoft accounts (not work or school accounts), the ones signed in on
+  the Xbox and in the Store.
+
+## 1. A private audience group (first time only)
+
+Partner Center → **Engage** → **Customer groups** → **Create new group**:
+
+- Name: `StroopwafelCast testers`.
+- Keep **Known user group**, and enter the email addresses (one at least).
+- A change to its members can take up to 30 minutes to work. A group can't be renamed or deleted later.
+
+## 2. Start the submission
+
+**Apps and games** → **StroopwafelCast** (the reserved name) → **Start submission**. The sections below can be done in
+any order; each shows **Complete** when it's done.
+
+## 3. Pricing and availability
+
+- **Markets:** all (the default).
+- **Audience: Private audience**, with the group from step 1.
+  > [!WARNING]
+  > Never submit with **Public audience** until the app is meant to be public: after one public submission, a later
+  > one can't be private again. Leave **Make this product public on** unticked.
+- The **link** shown under Private audience is the one testers use (it's also under App identity: "URL if your app is
+  only visible to certain people"). People in the group also find the app by searching the Store, signed in.
+- **Discoverability:** as it is (with a private audience it only applies to the group).
+- **Schedule:** nothing to set; a private audience gets it once it passes.
+- **Base price: Free.**
+
+## 4. Properties
+
+- **Category: Entertainment** (it has no subcategories). No secondary category.
+- **Support info:**
+  - "Does this product access, collect or transmit personal information?" **Yes**: the app sends the sign-in to the
+    user's own server. Partner Center may tick it anyway for the network capabilities.
+  - Privacy policy URL: `https://stroopwafelcast.org/privacy/`
+  - Website: `https://stroopwafelcast.org`
+  - Support contact info (required for Xbox): `https://github.com/StroopwafelCast/stroopwafelcast/issues`
+- **Product declarations:** leave the purchases box unticked (nothing is sold), leave accessibility unticked (not
+  tested for it), and leave the generative AI, pen and game-recording boxes unticked. Installing to other drives and
+  OneDrive backups can stay as they are. If the form shows declarations not listed here, answer them as they are: no
+  ads, no purchases, nothing for children in particular, no drivers or services.
+- **System requirements:** none needed. The controller is always there on an Xbox; the server that's needed goes under
+  the listing's **Additional system requirements** (step 7).
+
+## 5. Age ratings
+
+The IARC questionnaire, once per product:
+
+- The first question is the app's category: choose the one for apps that aren't games and don't sell or stream
+  content of their own (a utility or "other" kind), not a streaming service. The app brings no content: it plays the
+  user's own.
+- Then answer for the app itself, which has no violence, language, gambling or purchases. There's no chat and nothing is
+  shared with other people (each server is the user's own, with their household), it doesn't share the location, and
+  it isn't a web browser: it only opens a StroopwafelCast server, and only one that answers as one.
+- **Save and generate**, then check the ratings it gives. Your publisher name and email go to IARC.
+
+## 6. Packages
+
+- Drop the `.msixupload` in, and wait for **Validated**.
+- **Device family availability:** tick **Xbox** (a Universal package leaves it unticked). Untick the Windows desktop,
+  Team, Holographic and the like, and untick letting Microsoft add future device families: the app is made and tried
+  for Xbox only; on a PC, people use the browser.
+
+## 7. Store listings
+
+**English (United States)**, from [listing.md](listing.md):
+
+- **Description**, **Product features** (one per line), **Search terms**, **Copyright and trademark info**.
+- **Short description**, and **Short title** `StroopwafelCast` (shown on Xbox where the name doesn't fit).
+- **Additional system requirements**, under Minimum: the line about the server.
+- **Screenshots:** under **Xbox**. Captions are optional.
+- **Store logos:** 2:3 poster art `PosterArt-1440x2160.png`, 1:1 box art `BoxArt-2160x2160.png`, 1:1 app tile icon
+  `AppTile-300x300.png`.
+- **Additional art:** 16:9 super hero art `SuperHeroArt-3840x2160.png`; the Xbox images: titled hero art
+  `TitledHeroArt-1920x1080.png`, featured promotional square art `PromotionalSquareArt-1080x1080.png`, and branded key
+  art `BrandedKeyArt-584x800.png` if the form still asks for it.
+- No trailers.
+
+## 8. Submission options
+
+- **Publishing hold:** publish as soon as it passes (with a private audience that's only the group).
+- **Notes for certification:** paste them from [listing.md](listing.md), with `xbox` and the password filled in (in
+  Partner Center only; never in this repo). The demo server has to be up while it's reviewed.
+- **Restricted capabilities:** none; the section shouldn't ask for anything.
+
+## 9. Submit
+
+**Submit for certification** on the submission's overview. Partner Center shows how far it is and emails you; it can
+take a few days.
+
+- **If it fails,** the certification report says why. Fix it, raise `AppVersion` when there's a new package (a release
+  branch off `dev` and a pull request into `main`, as in the README), make a Store build on `main`, and update the
+  submission.
+- **Once it's in the Store,** a tester signed in with an account in the group finds it by searching the Store on the
+  Xbox, or opens the private link on a PC or phone. A Store app doesn't run in Dev Mode: leave Dev Mode to try it.
+
+## Later: an update, and going public
+
+- **An update:** raise `AppVersion`, make a Store build on `main`, then in Partner Center **Update** (a new submission
+  copied from the last), replace the package under Packages, change what's new, and submit. Each package needs a version
+  the Store hasn't had.
+- **Going public:** in a submission, **Pricing and availability** → **Public audience**. Once that's submitted it
+  can't be undone.
+
+## What reviewers may check
+
+- Policy 10.13.4 for Xbox: no browsing of the console's files or the operating system, and no Microsoft account
+  passwords asked for. The app does neither; the server's folder picker is in Administration, which the reviewer's
+  account (not an administrator) doesn't see.
+- Policy 10.1.1: the listing describes what the app needs. It says a StroopwafelCast server is needed and that the app
+  has no content of its own.
+- Policy 10.2.5: on Xbox, installed and updated only through the Store, as the package is.
+
+Sources: Microsoft Learn, [Create an app submission](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/create-app-submission),
+[visibility options](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/visibility-options),
+[customer groups](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/create-customer-groups),
+[properties](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/enter-app-properties),
+[support info](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/support-info),
+[product declarations](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/product-declarations),
+[age ratings](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/age-ratings),
+[packages](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/upload-app-packages),
+[store listing](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-and-edit-store-listing-info),
+[images](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/screenshots-and-images),
+[submission options](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/manage-submission-options),
+[Store policies](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies).
