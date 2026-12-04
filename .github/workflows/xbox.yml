@@ -1,7 +1,8 @@
 # The Xbox app (README.md): a UWP shell around the web app, which only builds on Windows. Each run makes
 # a package for an Xbox in Dev Mode, signed with a throwaway certificate (Dev Mode doesn't check whose), and keeps it as
 # the artifact stroopwafelcast-xbox-<version>: the .msix and Dependencies\x64, installed through the Device Portal.
-# Runs on every push to main and every PR, and by hand (Actions → Xbox app → Run workflow).
+# Runs on every push to main and every PR, and by hand (Actions → Xbox app → Run workflow); by hand with Store ticked
+# it builds for Partner Center: the version's fourth part 0 and the .msixupload, in stroopwafelcast-xbox-<version>-store.
 name: Xbox app
 
 on:
@@ -9,6 +10,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      store:
+        description: For the Store (version x.y.z.0 and the .msixupload)
+        type: boolean
+        default: false
 
 concurrency:
   group: xbox-${{ github.ref }}
@@ -39,18 +45,21 @@ jobs:
           key: xbox-nuget-${{ hashFiles('**/*.csproj') }}
 
       # The app's version (Directory.Build.props) with this run's number as the fourth part, so each build installs
-      # over the last. A Store build will need 0 there.
+      # over the last; 0 there for the Store, which wants it so.
       - name: Version
         id: version
         run: |
           $version = (Select-Xml -Path Directory.Build.props -XPath '//AppVersion').Node.InnerText
-          $package = "$version.$([int]$env:GITHUB_RUN_NUMBER % 65535)"
+          $revision = if ($env:STORE -eq 'true') { 0 } else { [int]$env:GITHUB_RUN_NUMBER % 65535 }
+          $package = "$version.$revision"
           $manifest = (Resolve-Path StroopwafelCast.Xbox\Package.appxmanifest).Path
           [xml]$xml = Get-Content $manifest
           $xml.Package.Identity.Version = $package
           $xml.Save($manifest)
           "version=$package" >> $env:GITHUB_OUTPUT
           "Package version $package"
+        env:
+          STORE: ${{ inputs.store }}
 
       # Its subject must be the manifest's Publisher (the Store listing's).
       - name: Signing certificate
@@ -67,7 +76,8 @@ jobs:
         run: >
           msbuild StroopwafelCast.Xbox.sln -restore -m -nologo -verbosity:minimal
           -p:Configuration=Release -p:Platform=x64
-          -p:GenerateAppxPackageOnBuild=true -p:AppxBundle=Never -p:UapAppxPackageBuildMode=SideloadOnly
+          -p:GenerateAppxPackageOnBuild=true -p:AppxBundle=Never
+          -p:UapAppxPackageBuildMode=${{ inputs.store && 'StoreUpload' || 'SideloadOnly' }}
           -p:AppxPackageDir=$env:RUNNER_TEMP\xbox\
           -p:AppxPackageSigningEnabled=true -p:PackageCertificateThumbprint=${{ steps.cert.outputs.thumbprint }}
 
@@ -110,4 +120,16 @@ jobs:
           name: stroopwafelcast-xbox-${{ steps.version.outputs.version }}
           path: ${{ runner.temp }}/xbox/*_Test/
           retention-days: 30
+          if-no-files-found: error
+
+      # For Partner Center: the .msixupload (the package with its symbols), and the _Test folder to try the same build.
+      - name: Keep the Store upload
+        if: inputs.store
+        uses: actions/upload-artifact@v4
+        with:
+          name: stroopwafelcast-xbox-${{ steps.version.outputs.version }}-store
+          path: |
+            ${{ runner.temp }}/xbox/*.msixupload
+            ${{ runner.temp }}/xbox/*_Test/
+          retention-days: 90
           if-no-files-found: error

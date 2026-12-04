@@ -5,8 +5,7 @@
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
-  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  IgnorableNamespaces="mp uap rescap">
+  IgnorableNamespaces="mp uap">
 
   <Identity
     Name="LJFloor.StroopwafelCast"
@@ -49,7 +48,5 @@
     <Capability Name="internetClient" />
     <!-- The server on the home network. -->
     <Capability Name="privateNetworkClientServer" />
-    <!-- HEVC in WebView2 on the Xbox (restricted: the Store asks why). -->
-    <rescap:Capability Name="hevcPlayback" />
   </Capabilities>
 </Package>
