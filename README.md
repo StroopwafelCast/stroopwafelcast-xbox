@@ -41,6 +41,7 @@ server's side of it (what the web app does inside this app, finding servers, sig
   - `SuperHeroArt-3840x2160` (16:9, shown at the top of the listing): no text or app UI, as asked.
   - Xbox images: `TitledHeroArt-1920x1080` and `BrandedKeyArt-584x800` with the title, `PromotionalSquareArt-1080x1080` without. Microsoft's games guide has dropped branded key art, while the app guide still lists it, along with a "branding bar" it never describes. So its bottom third is left empty.
   - Titles stay in the top two-thirds: the Store lays text over the bottom third, and certification checks that.
+- **In the Store** with a private audience (the testers' group): 0.9.3.0 was submitted on 2026-12-05 and passed certification the same day, rated 3+ (PEGI 3, ESRB Everyone).
 - **Submitting** (`Store/submitting.md`): Partner Center step by step, from the private audience to the notes for certification, updates and going public.
 - **The listing's text** (`Store/listing.md`): the description, features, search terms and other fields, and the notes for certification (the demo server, how to sign in, what to try; the reviewer's password only in Partner Center).
 - **Building** (`.github/workflows/xbox.yml`, on `windows-2025`: Visual Studio 2026 with the UWP workload and SDK 10.0.26100):
@@ -63,7 +64,7 @@ server's side of it (what the web app does inside this app, finding servers, sig
   - **HEVC: the WebView2 claims it but doesn't decode it** (the server's dev-only media report, `web/src/lib/dev-media-report.ts`, through `npm run dev:lan`, 2026-11-30). `canPlayType` "probably", `MediaSource.isTypeSupported` true and `mediaCapabilities` "supported, smooth, powerEfficient" for HEVC Main and Main10 (and AV1, VP9); the player planned a 10-bit HEVC film (`hvc1.2.4.L120.B0`) as "audio" (the video as it is), and the decoder refused it at once: `video decoder initialization failed with DecoderStatus::Codes::kUnsupportedConfig`, so it fell back to a transcode. 8-bit HEVC not tried yet; since `hevcPlayback` was dropped (2026-12-04), trying it means putting the capability back, with its reason for the Store. The user's TV is SDR, so HDR films are tone-mapped to SDR by the server anyway, as on any SDR screen (an HDR10 series, seen). HDR in the app can't be tried here.
   - Memory holds up over a long evening (a converted film too, and much browsing).
 - **Later:**
-  - The Store with a private audience, chosen on the first submission (it can't be private again after being public). Still to do: the age rating, screenshots (1920×1080 or 3840×2160, up to 8; taken on the Xbox against the demo server), entering the listing's text and the notes for certification (`Store/listing.md`). Done: the privacy policy (https://stroopwafelcast.org/privacy/), the demo server with legal content, the art (above), the Store build (above).
+  - Going public in the Store (it can't be private again after that).
   - Switching the TV's HDR mode and frame rate through a bridge (`HdmiDisplayInformation`), for HDR TVs (not the user's; someone with one has to try it).
 
 ## License

@@ -145,7 +145,8 @@ The IARC questionnaire, once per product:
 ## 9. Submit
 
 **Submit for certification** on the submission's overview. Partner Center shows how far it is and emails you; it can
-take a few days.
+take a few days. The first submission (2026-12-05) passed the same day, and then showed when it would start
+publishing. **Submission options** keeps saying "Recommended" after it's filled in; that doesn't hold anything up.
 
 - **If it fails,** the certification report says why. Fix it, raise `AppVersion` when there's a new package (a release
   branch off `dev` and a pull request into `main`, as in the README), make a Store build on `main`, and update the
