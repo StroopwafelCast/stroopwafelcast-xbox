@@ -81,7 +81,10 @@ The IARC questionnaire, once per product:
     mark Shared, within the household's own server.
   - **Online Content** (content that isn't in the download but is reached through the app, like films in a streaming
     app): **Yes**. It plays the user's films, series, music, TV and radio from their server, with posters and
-    descriptions from TMDB. Its follow-up questions are about that content.
+    descriptions from TMDB. Its follow-up questions are about that content:
+  - **Violence**, **Sexuality**, **Language**, **Controlled Substance**: **No** to each. They ask about the content
+    sellers create as part of the app's catalog, not about what users bring. StroopwafelCast has no catalog: everything
+    it plays is the user's own media on their own server (the demo server's open films are only for the review).
   - **Promotion or Sale of Age-Restricted Products or Activities:** **No**.
   - **Miscellaneous:** shares the location **No**, purchases of digital goods **No**, cash rewards, gift cards or NFTs
     **No**, a web browser or search engine **No** (it only opens a StroopwafelCast server, and only one that answers
