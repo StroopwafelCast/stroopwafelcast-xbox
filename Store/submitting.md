@@ -50,10 +50,14 @@ any order; each shows **Complete** when it's done.
   - Privacy policy URL: `https://stroopwafelcast.org/privacy/`
   - Website: `https://stroopwafelcast.org`
   - Support contact info (required for Xbox): `https://github.com/StroopwafelCast/stroopwafelcast/issues`
-- **Product declarations:** leave the purchases box unticked (nothing is sold), leave accessibility unticked (not
-  tested for it), and leave the generative AI, pen and game-recording boxes unticked. Installing to other drives and
-  OneDrive backups can stay as they are. If the form shows declarations not listed here, answer them as they are: no
-  ads, no purchases, nothing for children in particular, no drivers or services.
+- **Product declarations** (seven boxes; three are ticked to start with):
+  - Purchases outside the Store's commerce: unticked (nothing is sold).
+  - Tested to meet accessibility guidelines: unticked (not tested for it).
+  - Install to alternate drives or removable storage: ticked, as it starts.
+  - Automatic backups to OneDrive: ticked, as it starts.
+  - Record and broadcast clips with Windows features: **untick it**. It starts ticked, but Partner Center warns it's
+    only for the Games category.
+  - Pen and ink, generative AI: unticked.
 - **System requirements:** none needed. The controller is always there on an Xbox; the server that's needed goes under
   the listing's **Additional system requirements** (step 7).
 
