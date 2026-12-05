@@ -139,6 +139,9 @@ take a few days.
 - **An update:** raise `AppVersion`, make a Store build on `main`, then in Partner Center **Update** (a new submission
   copied from the last), replace the package under Packages, change what's new, and submit. Each package needs a version
   the Store hasn't had.
+- **The age rating** has to be taken again when an answer would change (IARC's terms). The app shows the server's
+  pages, so that includes a server release: chat or messages between users, purchases, location sharing, or content
+  of our own (films or channels StroopwafelCast provides rather than the user's) would each change an answer.
 - **Going public:** in a submission, **Pricing and availability** → **Public audience**. Once that's submitted it
   can't be undone.
 
