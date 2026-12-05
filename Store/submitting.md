@@ -133,8 +133,13 @@ The IARC questionnaire, once per product:
 - **Publishing hold options:** keep **Publish this submission as soon as it passes certification** (with a private
   audience that's only the group). **Save.**
 - **Notes for certification** aren't on this page any more: its **Additional Testing Information** link opens the
-  page for them. Paste the notes from [listing.md](listing.md) there, with `xbox` and the password filled in (in
-  Partner Center only; never in this repo). The demo server has to be up while it's reviewed.
+  page for them.
+  - **Description:** the notes from [listing.md](listing.md). Copied from GitHub's page, a list loses its numbers and
+    bullets: type them back, or copy from the file and join the lines. No credentials in the description (the page
+    asks for that).
+  - **Credentials:** **New credential** twice: `Username` with `xbox`, and `Password` with the reviewer's password
+    (in Partner Center only; never in this repo).
+  - The demo server has to be up while it's reviewed.
 - There's no restricted capabilities section: the package asks for none.
 
 ## 9. Submit

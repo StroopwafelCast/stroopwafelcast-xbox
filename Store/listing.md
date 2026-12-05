@@ -1,7 +1,7 @@
 # The Store listing
 
 What goes into Partner Center for the Xbox app, kept here so each submission starts from the last one. The reviewer's
-password never goes here: it's typed into the certification notes in Partner Center only.
+password never goes here, nor in the notes' text: it goes under **Credentials** in Partner Center only.
 
 ## Product name
 
@@ -58,6 +58,9 @@ media server, home media, movies, TV shows, live TV, music, open source
 
 ## Notes for certification
 
+The **Description** on Partner Center's Additional Testing Information page. Under **Credentials** there: **Username**
+`xbox`, and **Password** the reviewer's password.
+
 StroopwafelCast is the Xbox client for StroopwafelCast, a free and open-source media server that people run themselves
 (GPL-3.0). The app has no content of its own. It shows the user's own server in WebView2, and adds what a console needs:
 finding servers on the local network, the controller, and signing in with a code approved on a phone.
@@ -73,7 +76,7 @@ independent series and an album released under Creative Commons (CC BY-NC-SA), a
 made from them.
 
 1. Start the app. On the first page, enter `demo.stroopwafelcast.org` and press Connect.
-2. Sign in with the username `<reviewer's username>` and the password `<reviewer's password>`.
+2. Sign in with the username and password under Credentials.
 3. Things to try: play a film; play an episode of the series (Skip intro shows during its intro); Live TV and its
    guide; Radio; Music.
 
