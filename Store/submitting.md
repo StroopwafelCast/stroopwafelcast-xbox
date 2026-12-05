@@ -117,7 +117,7 @@ The IARC questionnaire, once per product:
 - **Screenshots:** under **Xbox**. Captions are optional.
 - **Store logos:** 2:3 poster art `PosterArt-1440x2160.png`, 1:1 box art `BoxArt-2160x2160.png`.
 - **Store display images:** the 1:1 app tile icon (300×300) `AppTile-300x300.png`. Leave the 150×150 and 71×71
-  empty: they're only for Windows 10 Mobile and older, and without them the Store uses the package's own logos.
+  empty: Microsoft's documentation only asks for the 300×300, and without them the Store uses the package's own logos.
 - **Additional art:** 16:9 super hero art `SuperHeroArt-3840x2160.png`; the Xbox images: titled hero art
   `TitledHeroArt-1920x1080.png`, featured promotional square art `PromotionalSquareArt-1080x1080.png`, and branded key
   art `BrandedKeyArt-584x800.png` if the form still asks for it.
