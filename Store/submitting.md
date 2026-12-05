@@ -96,8 +96,9 @@ The IARC questionnaire, once per product:
 
 ## 6. Packages
 
-- Drop the `.msixupload` in first, and wait for **Validated**: the device family boxes all start unticked, and the
-  upload may tick some (the package is Universal, x64 only). The banner about Arm (AArch32) doesn't apply.
+- Drop the `.msixupload` in first, and wait until it's done analyzing. The device family boxes all start unticked;
+  the upload turns them into a table with a box above each column, and ticks every family except Xbox (2026-12-05).
+  The banner about Arm (AArch32) doesn't apply: the package is x64 only.
 - **Device family availability**, after the upload:
   - **Windows 10/11 Xbox:** ticked.
   - Windows 10/11 Desktop, Windows 10 Mobile, Windows 10 Team, Windows 10 Mixed Reality: unticked. The app is made
