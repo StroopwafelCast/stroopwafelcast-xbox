@@ -58,8 +58,10 @@ any order; each shows **Complete** when it's done.
   - Record and broadcast clips with Windows features: **untick it**. It starts ticked, but Partner Center warns it's
     only for the Games category.
   - Pen and ink, generative AI: unticked.
-- **System requirements:** none needed. The controller is always there on an Xbox; the server that's needed goes under
-  the listing's **Additional system requirements** (step 7).
+- **System requirements:** tick **Xbox controller or gamepad** under **Recommended hardware** only. It's what the app
+  is made for (the listing should say which input it takes), and a recommended item never shows a warning or blocks a
+  rating. The rest stays empty. The server that's needed goes under the listing's **Additional system requirements**
+  (step 7).
 
 ## 5. Age ratings
 
