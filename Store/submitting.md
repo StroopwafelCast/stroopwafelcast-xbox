@@ -163,7 +163,8 @@ publishing. **Submission options** keeps saying "Recommended" after it's filled 
   pages, so that includes a server release: chat or messages between users, purchases, location sharing, or content
   of our own (films or channels StroopwafelCast provides rather than the user's) would each change an answer.
 - **Going public:** in a submission, **Pricing and availability** → **Public audience**. Once that's submitted it
-  can't be undone.
+  can't be undone. Keep the demo server and the reviewer's account for it: the private submission passed without
+  anyone signing in to the demo (2026-12-05), so going public may be the first time a person tries the app.
 
 ## What reviewers may check
 
