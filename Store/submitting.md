@@ -35,8 +35,8 @@ any order; each shows **Complete** when it's done.
   > [!WARNING]
   > Never submit with **Public audience** until the app is meant to be public: after one public submission, a later
   > one can't be private again. Leave **Make this product public on** unticked.
-- The **link** shown under Private audience is the one testers use (it's also under App identity: "URL if your app is
-  only visible to certain people"). People in the group also find the app by searching the Store, signed in.
+- The **link** shown under Private audience is for testers, in the Microsoft Store app (a browser only says it's a
+  private product). People in the group also find the app by searching the Store, signed in.
 - **Discoverability:** as it is (with a private audience it only applies to the group).
 - **Schedule:** nothing to set; a private audience gets it once it passes.
 - **Base price: Free.**
@@ -152,7 +152,9 @@ publishing. **Submission options** keeps saying "Recommended" after it's filled 
   branch off `dev` and a pull request into `main`, as in the README), make a Store build on `main`, and update the
   submission.
 - **Once it's in the Store,** a tester signed in with an account in the group finds it by searching the Store on the
-  Xbox, or opens the private link on a PC or phone. A Store app doesn't run in Dev Mode: leave Dev Mode to try it.
+  Xbox. A Store app doesn't run in Dev Mode: leave Dev Mode to try it. The private link (under Private audience, and
+  **View product identity**) only works in the Microsoft Store app signed in with such an account: in a browser it
+  says "You're trying to view a private product", even for a tester.
 
 ## Later: an update, and going public
 
