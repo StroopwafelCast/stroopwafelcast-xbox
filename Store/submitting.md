@@ -130,10 +130,12 @@ The IARC questionnaire, once per product:
 
 ## 8. Submission options
 
-- **Publishing hold:** publish as soon as it passes (with a private audience that's only the group).
-- **Notes for certification:** paste them from [listing.md](listing.md), with `xbox` and the password filled in (in
+- **Publishing hold options:** keep **Publish this submission as soon as it passes certification** (with a private
+  audience that's only the group). **Save.**
+- **Notes for certification** aren't on this page any more: its **Additional Testing Information** link opens the
+  page for them. Paste the notes from [listing.md](listing.md) there, with `xbox` and the password filled in (in
   Partner Center only; never in this repo). The demo server has to be up while it's reviewed.
-- **Restricted capabilities:** none; the section shouldn't ask for anything.
+- There's no restricted capabilities section: the package asks for none.
 
 ## 9. Submit
 
