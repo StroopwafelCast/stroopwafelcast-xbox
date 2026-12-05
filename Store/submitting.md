@@ -96,10 +96,14 @@ The IARC questionnaire, once per product:
 
 ## 6. Packages
 
-- Drop the `.msixupload` in, and wait for **Validated**.
-- **Device family availability:** tick **Xbox** (a Universal package leaves it unticked). Untick the Windows desktop,
-  Team, Holographic and the like, and untick letting Microsoft add future device families: the app is made and tried
-  for Xbox only; on a PC, people use the browser.
+- Drop the `.msixupload` in first, and wait for **Validated**: the device family boxes all start unticked, and the
+  upload may tick some (the package is Universal, x64 only). The banner about Arm (AArch32) doesn't apply.
+- **Device family availability**, after the upload:
+  - **Windows 10/11 Xbox:** ticked.
+  - Windows 10/11 Desktop, Windows 10 Mobile, Windows 10 Team, Windows 10 Mixed Reality: unticked. The app is made
+    and tried for Xbox only; on a PC, people use the browser.
+  - **Let Microsoft decide whether to make this app available to any future device families:** unticked.
+- **Save.**
 
 ## 7. Store listings
 
