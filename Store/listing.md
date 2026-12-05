@@ -31,7 +31,7 @@ to install one.
 4. Continue watching and Next up, with skip intro and credits
 5. Plays what the console can't on its own: your server converts the video while you watch
 6. Subtitles, chapters, audio tracks and seek previews
-7. DVD copies with their own menus
+7. DVD menus
 8. Live TV with a programme guide, and recordings, from your server's channels
 9. Radio, from internet stations or FM and DAB+ on your server
 10. Music: artists, albums, songs and playlists
