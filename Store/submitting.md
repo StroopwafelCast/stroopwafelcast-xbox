@@ -90,6 +90,9 @@ The IARC questionnaire, once per product:
     **No**, a web browser or search engine **No** (it only opens a StroopwafelCast server, and only one that answers
     as one), primarily news or educational **No**.
 - **Preview ratings**, check what it gives, then save them. Your publisher name and email go to IARC.
+  - These answers gave the lowest ratings everywhere, with no interactive elements (2026-12-05): IARC and the
+    Microsoft Store 3+, PEGI 3, ESRB Everyone, USK 0, and "all ages" in Brazil, Chile and Russia.
+  - Saving takes ticking the agreement to IARC's terms of use (and that you're of age).
 
 ## 6. Packages
 
