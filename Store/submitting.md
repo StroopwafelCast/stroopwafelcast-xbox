@@ -73,9 +73,19 @@ The IARC questionnaire, once per product:
   user's own.
 - "Will this product use ratings obtained directly from a ratings board, and/or will it be distributed on physical
   media in any region?" **No**.
-- Then answer for the app itself, which has no violence, language, gambling or purchases. There's no chat and nothing is
-  shared with other people (each server is the user's own, with their household), it doesn't share the location, and
-  it isn't a web browser: it only opens a StroopwafelCast server, and only one that answers as one.
+- Then:
+  - **Downloaded App** (ratings-relevant content in the package itself): **No**. The package is the frame, icons and
+    all.
+  - **User Content Sharing** (talking to or exchanging content with other users by voice, text, images or audio):
+    **No**. There's no chat or messaging; on a server, the others only see your name, your picture and a playlist you
+    mark Shared, within the household's own server.
+  - **Online Content** (content that isn't in the download but is reached through the app, like films in a streaming
+    app): **Yes**. It plays the user's films, series, music, TV and radio from their server, with posters and
+    descriptions from TMDB. Its follow-up questions are about that content.
+  - **Promotion or Sale of Age-Restricted Products or Activities:** **No**.
+  - **Miscellaneous:** shares the location **No**, purchases of digital goods **No**, cash rewards, gift cards or NFTs
+    **No**, a web browser or search engine **No** (it only opens a StroopwafelCast server, and only one that answers
+    as one), primarily news or educational **No**.
 - **Save and generate**, then check the ratings it gives. Your publisher name and email go to IARC.
 
 ## 6. Packages
