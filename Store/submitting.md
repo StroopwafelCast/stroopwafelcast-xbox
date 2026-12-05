@@ -89,7 +89,7 @@ The IARC questionnaire, once per product:
   - **Miscellaneous:** shares the location **No**, purchases of digital goods **No**, cash rewards, gift cards or NFTs
     **No**, a web browser or search engine **No** (it only opens a StroopwafelCast server, and only one that answers
     as one), primarily news or educational **No**.
-- **Save and generate**, then check the ratings it gives. Your publisher name and email go to IARC.
+- **Preview ratings**, check what it gives, then save them. Your publisher name and email go to IARC.
 
 ## 6. Packages
 
