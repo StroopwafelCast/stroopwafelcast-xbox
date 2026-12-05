@@ -45,6 +45,10 @@ media server, home media, movies, TV shows, live TV, music, open source
 ## Other fields
 
 - **Copyright and trademark info:** © 2026 StroopwafelCast contributors
+- **Additional license terms:** StroopwafelCast is free software, licensed under the GNU General Public License,
+  version 3. Its source code is at https://github.com/StroopwafelCast/stroopwafelcast-xbox. Where these terms differ
+  from the Standard Application License Terms, the GNU General Public License applies.
+- **Developed by:** empty (the listing shows the publisher's name under Published by anyway).
 - **Website:** https://stroopwafelcast.org
 - **Support contact:** https://github.com/StroopwafelCast/stroopwafelcast/issues
 - **Privacy policy:** https://stroopwafelcast.org/privacy/

@@ -111,7 +111,10 @@ The IARC questionnaire, once per product:
 
 **English (United States)**, from [listing.md](listing.md):
 
-- **Description**, **Product features** (one per box, **Add more** for the next), **Copyright and trademark info**.
+- **Description**, **Product features** (one per box, **Add more** for the next). **What's new** stays empty the
+  first time.
+- Under **Additional information**: **Copyright and trademark info**, **Additional license terms** (the GPL line), and
+  **Developed by** left empty.
 - **Keywords** (the search terms; under **Additional information**): Enter after each one. At most 7, and 21 words in
   all.
 - **Short description**, and **Short title** `StroopwafelCast` (shown on Xbox where the name doesn't fit).
