@@ -40,7 +40,7 @@ to install one.
 
 ## Search terms
 
-media server, home media, films, TV shows, live TV, music, open source
+media server, home media, movies, TV shows, live TV, music, open source
 
 ## Other fields
 
