@@ -67,9 +67,12 @@ any order; each shows **Complete** when it's done.
 
 The IARC questionnaire, once per product:
 
-- The first question is the app's category: choose the one for apps that aren't games and don't sell or stream
-  content of their own (a utility or "other" kind), not a streaming service. The app brings no content: it plays the
+- **I'm ready to complete the International Age Rating Coalition (IARC) questionnaire** (there's no rating from
+  elsewhere to enter).
+- **App Type: All Other App Types** (not Game, not Social or Communication). The app brings no content: it plays the
   user's own.
+- "Will this product use ratings obtained directly from a ratings board, and/or will it be distributed on physical
+  media in any region?" **No**.
 - Then answer for the app itself, which has no violence, language, gambling or purchases. There's no chat and nothing is
   shared with other people (each server is the user's own, with their household), it doesn't share the location, and
   it isn't a web browser: it only opens a StroopwafelCast server, and only one that answers as one.
