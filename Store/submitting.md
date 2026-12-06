@@ -170,7 +170,7 @@ publishing. **Submission options** keeps saying "Recommended" after it's filled 
 - **Going public:** in a submission, **Pricing and availability** → **Public audience**. Once that's submitted it
   can't be undone. Done on 2026-12-06 with 0.9.3.0: **Update**, only the audience changed, the same package; the overview then
   shows **In Microsoft Store** and **Update in certification** side by side, and the private version stays in the
-  Store for the group while the update is checked.
+  Store for the group while the update is checked. It passed the same day, again without anyone signing in to the demo.
 
 ## What reviewers may check
 
