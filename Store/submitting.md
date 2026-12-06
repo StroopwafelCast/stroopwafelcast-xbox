@@ -153,6 +153,11 @@ publishing. **Submission options** keeps saying "Recommended" after it's filled 
   submission.
 - **Once it's in the Store,** a tester signed in with an account in the group finds it by searching the Store on the
   Xbox, or opens the private link on a PC or phone. A Store app doesn't run in Dev Mode: leave Dev Mode to try it.
+  - **Search lags behind:** a day after 0.9.3.0 passed (2026-12-06), searching on the Xbox still didn't find it, though
+    everything was set up right. Open it by its link instead: in Edge on the Xbox, type
+    `ms-windows-store://pdp/?productid=<Store ID>` (the Store ID is under **Product identity**) and the Store app opens
+    its page, with Install. If that page says it isn't available, check the account on the Xbox, the group chosen under
+    Private audience, and Discoverability.
 
 ## Later: an update, and going public
 
@@ -163,7 +168,9 @@ publishing. **Submission options** keeps saying "Recommended" after it's filled 
   pages, so that includes a server release: chat or messages between users, purchases, location sharing, or content
   of our own (films or channels StroopwafelCast provides rather than the user's) would each change an answer.
 - **Going public:** in a submission, **Pricing and availability** → **Public audience**. Once that's submitted it
-  can't be undone.
+  can't be undone. Done on 2026-12-06 with 0.9.3.0: **Update**, only the audience changed, the same package; the overview then
+  shows **In Microsoft Store** and **Update in certification** side by side, and the private version stays in the
+  Store for the group while the update is checked. It passed the same day, again without anyone signing in to the demo.
 
 ## What reviewers may check
 

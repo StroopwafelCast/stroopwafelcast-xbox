@@ -34,14 +34,14 @@ server's side of it (what the web app does inside this app, finding servers, sig
   - **Manifest** (`Package.appxmanifest`):
     - Device family `Windows.Universal`: Partner Center picks Xbox.
     - Capabilities: `internetClient`; `privateNetworkClientServer` (the home network). No restricted ones: `hevcPlayback` (HEVC in WebView2) was dropped for the first Store submission (2026-12-04). The Store asks why for a restricted capability, and with it the WebView2 on the Xbox didn't decode HEVC anyway (below), so the server converts HEVC for the app.
-    - Identity and publisher are the Store listing's (Partner Center → Product Identity; the name was reserved 2026-11-30): `LJFloor.StroopwafelCast`, `CN=6F65AB92-…`, shown as LJFloor. CI's throwaway certificate takes the manifest's Publisher as its subject, so Dev Mode builds have the Store's identity.
+    - Identity and publisher are the Store listing's (Partner Center → Product Identity; the name was reserved 2026-11-30): `LJFloor.StroopwafelCast`, `CN=6F65AB92-…`, shown as LJFloor. Store ID `9PP75K0WPTL7` (https://apps.microsoft.com/detail/9PP75K0WPTL7). CI's throwaway certificate takes the manifest's Publisher as its subject, so Dev Mode builds have the Store's identity.
     - The tiles, the splash and the address page's logo come from the server repo's `scripts/render-logo.mjs`: change the script, not the PNGs.
 - **The Store listing's art** (`Store/`, uploaded by hand in Partner Center; not in the package), drawn by the same script, at the sizes Partner Center asks of an app on Xbox (2026-12-05):
   - Store logos: `PosterArt-1440x2160` (2:3) and `BoxArt-2160x2160` (1:1), both required on Xbox and with the title; `AppTile-300x300`, which the Store otherwise takes from the package.
   - `SuperHeroArt-3840x2160` (16:9, shown at the top of the listing): no text or app UI, as asked.
   - Xbox images: `TitledHeroArt-1920x1080` and `BrandedKeyArt-584x800` with the title, `PromotionalSquareArt-1080x1080` without. Microsoft's games guide has dropped branded key art, while the app guide still lists it, along with a "branding bar" it never describes. So its bottom third is left empty.
   - Titles stay in the top two-thirds: the Store lays text over the bottom third, and certification checks that.
-- **In the Store** with a private audience (the testers' group): 0.9.3.0 was submitted on 2026-12-05 and passed certification the same day, rated 3+ (PEGI 3, ESRB Everyone).
+- **In the Store** with a private audience (the testers' group): 0.9.3.0 was submitted on 2026-12-05 and passed certification the same day, rated 3+ (PEGI 3, ESRB Everyone). The same package went to the **public audience** on 2026-12-06 (the user's call), passing the same day: from then on it can't be private again. Neither certification signed in to the demo server.
 - **Submitting** (`Store/submitting.md`): Partner Center step by step, from the private audience to the notes for certification, updates and going public.
 - **The listing's text** (`Store/listing.md`): the description, features, search terms and other fields, and the notes for certification (the demo server, how to sign in, what to try; the reviewer's password only in Partner Center).
 - **Building** (`.github/workflows/xbox.yml`, on `windows-2025`: Visual Studio 2026 with the UWP workload and SDK 10.0.26100):
