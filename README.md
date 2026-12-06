@@ -41,7 +41,7 @@ server's side of it (what the web app does inside this app, finding servers, sig
   - `SuperHeroArt-3840x2160` (16:9, shown at the top of the listing): no text or app UI, as asked.
   - Xbox images: `TitledHeroArt-1920x1080` and `BrandedKeyArt-584x800` with the title, `PromotionalSquareArt-1080x1080` without. Microsoft's games guide has dropped branded key art, while the app guide still lists it, along with a "branding bar" it never describes. So its bottom third is left empty.
   - Titles stay in the top two-thirds: the Store lays text over the bottom third, and certification checks that.
-- **In the Store** with a private audience (the testers' group): 0.9.3.0 was submitted on 2026-12-05 and passed certification the same day, rated 3+ (PEGI 3, ESRB Everyone).
+- **In the Store** with a private audience (the testers' group): 0.9.3.0 was submitted on 2026-12-05 and passed certification the same day, rated 3+ (PEGI 3, ESRB Everyone). The same package was submitted for the **public audience** on 2026-12-06 (the user's call): from then on it can't be private again.
 - **Submitting** (`Store/submitting.md`): Partner Center step by step, from the private audience to the notes for certification, updates and going public.
 - **The listing's text** (`Store/listing.md`): the description, features, search terms and other fields, and the notes for certification (the demo server, how to sign in, what to try; the reviewer's password only in Partner Center).
 - **Building** (`.github/workflows/xbox.yml`, on `windows-2025`: Visual Studio 2026 with the UWP workload and SDK 10.0.26100):
