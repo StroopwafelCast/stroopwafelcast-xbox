@@ -153,6 +153,11 @@ publishing. **Submission options** keeps saying "Recommended" after it's filled 
   submission.
 - **Once it's in the Store,** a tester signed in with an account in the group finds it by searching the Store on the
   Xbox, or opens the private link on a PC or phone. A Store app doesn't run in Dev Mode: leave Dev Mode to try it.
+  - **Search lags behind:** a day after 0.9.3.0 passed (2026-12-06), searching on the Xbox still didn't find it, though
+    everything was set up right. Open it by its link instead: in Edge on the Xbox, type
+    `ms-windows-store://pdp/?productid=<Store ID>` (the Store ID is under **Product identity**) and the Store app opens
+    its page, with Install. If that page says it isn't available, check the account on the Xbox, the group chosen under
+    Private audience, and Discoverability.
 
 ## Later: an update, and going public
 
