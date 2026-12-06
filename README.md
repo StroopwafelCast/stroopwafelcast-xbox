@@ -34,7 +34,7 @@ server's side of it (what the web app does inside this app, finding servers, sig
   - **Manifest** (`Package.appxmanifest`):
     - Device family `Windows.Universal`: Partner Center picks Xbox.
     - Capabilities: `internetClient`; `privateNetworkClientServer` (the home network). No restricted ones: `hevcPlayback` (HEVC in WebView2) was dropped for the first Store submission (2026-12-04). The Store asks why for a restricted capability, and with it the WebView2 on the Xbox didn't decode HEVC anyway (below), so the server converts HEVC for the app.
-    - Identity and publisher are the Store listing's (Partner Center → Product Identity; the name was reserved 2026-11-30): `LJFloor.StroopwafelCast`, `CN=6F65AB92-…`, shown as LJFloor. CI's throwaway certificate takes the manifest's Publisher as its subject, so Dev Mode builds have the Store's identity.
+    - Identity and publisher are the Store listing's (Partner Center → Product Identity; the name was reserved 2026-11-30): `LJFloor.StroopwafelCast`, `CN=6F65AB92-…`, shown as LJFloor. Store ID `9PP75K0WPTL7` (https://apps.microsoft.com/detail/9PP75K0WPTL7). CI's throwaway certificate takes the manifest's Publisher as its subject, so Dev Mode builds have the Store's identity.
     - The tiles, the splash and the address page's logo come from the server repo's `scripts/render-logo.mjs`: change the script, not the PNGs.
 - **The Store listing's art** (`Store/`, uploaded by hand in Partner Center; not in the package), drawn by the same script, at the sizes Partner Center asks of an app on Xbox (2026-12-05):
   - Store logos: `PosterArt-1440x2160` (2:3) and `BoxArt-2160x2160` (1:1), both required on Xbox and with the title; `AppTile-300x300`, which the Store otherwise takes from the package.
