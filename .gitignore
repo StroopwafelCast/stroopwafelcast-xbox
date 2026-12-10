@@ -8,3 +8,6 @@ obj/
 AppPackages/
 BundleArtifacts/
 *_TemporaryKey.pfx
+
+# The art script's packages
+Art/node_modules/
