@@ -1,7 +1,6 @@
 <Project>
   <!-- The app's version: CI adds the run's number as the fourth part (.github/workflows/xbox.yml). This file also
-       stops MSBuild here, so the server's props (net10.0, implicit usings) stay away when this repo is cloned into the
-       server's xbox/ folder. -->
+       stops MSBuild here, so no Directory.Build.props from a folder above this repo applies. -->
   <PropertyGroup>
     <AppVersion>0.9.3</AppVersion>
   </PropertyGroup>
